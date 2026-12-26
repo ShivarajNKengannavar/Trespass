@@ -1,8 +1,10 @@
 # Trespass
 
+[![tests](https://github.com/ShivarajNKengannavar/Trespass/actions/workflows/test.yml/badge.svg)](https://github.com/ShivarajNKengannavar/Trespass/actions/workflows/test.yml)
+
 ![A wall of twelve doors belonging to one user. Another user found six ways in.](site/social.jpg)
 
-Finds places where one user can read or change another user's data, and proves it.
+Finds places where one user can read or change another user's data, and proves it. **[Try the live demo.](https://shivarajnkengannavar.github.io/Trespass/)**
 
 Many checks trust the server's reply. Trespass looks at the effect: it sends the request as User B, then signs in as User A and checks whether A's data really changed. A server that answers "403 Forbidden" but makes the change anyway is caught. One that answers "200 OK" and does nothing is not reported.
 
