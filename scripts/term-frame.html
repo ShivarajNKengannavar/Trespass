@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>frame</title>
+<style>
+  html,body{margin:0}
+  body{background:#171009;font:15px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#e9ddc7;
+    -webkit-font-smoothing:antialiased}
+  .win{width:860px;margin:0;padding:0}
+  .bar{height:34px;background:#241a0f;border-bottom:1px solid #000;display:flex;align-items:center;gap:8px;padding:0 14px}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .r{background:#e5533b}.y{background:#e0a92e}.g{background:#3fae6b}
+  .title{color:#9c8a6a;margin-left:10px;font-size:13px}
+  .scr{padding:18px 20px 22px;min-height:360px;white-space:pre-wrap;word-break:break-word}
+  .prompt{color:#7fb77e}
+  .cmd{color:#e9ddc7}
+  .proven{color:#ff6a4d;font-weight:600}
+  .susp{color:#f0b63a;font-weight:600}
+  .dim{color:#9c8a6a}
+  .ok{color:#5fd08a;font-weight:600}
+  .cur{background:#e9ddc7;color:#171009}
+</style>
+<div class="win">
+  <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="title">trespass — zsh</span></div>
+  <div class="scr" id="scr"></div>
+</div>
+<script>
+const CMD = 'trespass alice.har --target localhost:3000 --report report.md';
+// Each output line: [text, class]. '' is a blank line.
+const OUT = [
+  ['PROVEN  GET /api/Users/28', 'proven'],
+  ['  the other user received the owner\u2019s private value: alice-lab@test.local', 'dim'],
+  ['SUSPECTED  GET /rest/basket/8', 'susp'],
+  ['  both users get the same object, but nothing in it shows who owns it', 'dim'],
+  ['', ''],
+  ['1 proven, 1 suspected. 2 recorded requests, 8 sent.', ''],
+  ['Bounty report: report.md (1 proven, 1 to confirm by hand)', 'ok'],
+];
+const f = Number(new URLSearchParams(location.search).get('f') || 0);
+
+// Timeline (in frames): type the command, pause, then reveal one output line every 3 frames, then hold.
+const TYPE_PER = 2;                 // chars revealed per frame while typing
+const typeFrames = Math.ceil(CMD.length / TYPE_PER);
+const pause = 4;
+const perLine = 3;
+const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+let typed, linesShown, cursor;
+if (f < typeFrames) { typed = Math.min(CMD.length, f * TYPE_PER); linesShown = 0; cursor = true; }
+else { typed = CMD.length; const g = f - typeFrames - pause; linesShown = g < 0 ? 0 : Math.min(OUT.length, Math.floor(g / perLine) + 1); cursor = false; }
+
+let html = `<span class="prompt">$ </span><span class="cmd">${esc(CMD.slice(0, typed))}</span>`;
+if (cursor) html += '<span class="cur">&nbsp;</span>';
+html += '\n';
+for (let i = 0; i < linesShown; i++) { const [t, c] = OUT[i]; html += c ? `<span class="${c}">${esc(t)}</span>\n` : (esc(t) + '\n'); }
+if (!cursor && linesShown >= OUT.length) html += '<span class="prompt">$ </span><span class="cur">&nbsp;</span>';
+document.getElementById('scr').innerHTML = html;
+// expose the total frame count for the capture script
+window.__TOTAL = typeFrames + pause + OUT.length * perLine + 10; // +hold
+document.title = 'frame ' + f + '/' + window.__TOTAL;
+</script>

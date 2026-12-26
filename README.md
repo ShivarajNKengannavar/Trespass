@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/ShivarajNKengannavar/Trespass/actions/workflows/test.yml/badge.svg)](https://github.com/ShivarajNKengannavar/Trespass/actions/workflows/test.yml)
 
-![A wall of twelve doors belonging to one user. Another user found six ways in.](site/social.jpg)
+![Trespass scanning a local app: it finds a proven IDOR that leaks another user's email, flags a suspected one, and writes a bounty report.](site/trespass-demo.gif)
 
 Finds places where one user can read or change another user's data, and proves it. **[Try the live demo.](https://shivarajnkengannavar.github.io/Trespass/)**
 
