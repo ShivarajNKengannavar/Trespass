@@ -2,11 +2,19 @@
 
 [![tests](https://github.com/ShivarajNKengannavar/Trespass/actions/workflows/test.yml/badge.svg)](https://github.com/ShivarajNKengannavar/Trespass/actions/workflows/test.yml)
 
-![Trespass scanning a local app: it finds a proven IDOR that leaks another user's email, flags a suspected one, and writes a bounty report.](site/trespass-demo.gif)
-
 Finds places where one user can read or change another user's data, and proves it. **[Try the live demo.](https://shivarajnkengannavar.github.io/Trespass/)**
 
+## How a bug is found
+
+![A browser walkthrough: signed in as Alice, open the Network tab, change the basket id in the URL from 8 to 1, and the server hands back another user's basket. Trespass automates this.](site/trespass-walkthrough.gif)
+
+Every user's data is reached by an id in the URL (`/basket/8`). Broken access control is when you change that id to someone else's and the server hands their data over without checking it is yours. The walkthrough above shows it by hand; Trespass does it for every id and proves each leak.
+
 Many checks trust the server's reply. Trespass looks at the effect: it sends the request as User B, then signs in as User A and checks whether A's data really changed. A server that answers "403 Forbidden" but makes the change anyway is caught. One that answers "200 OK" and does nothing is not reported.
+
+## What a run looks like
+
+![Trespass scanning a local app: it finds a proven IDOR that leaks another user's email, flags a suspected one, and writes a bounty report.](site/trespass-demo.gif)
 
     npm start        # the interactive demo, at http://localhost:4890
     npm run demo     # attack the bundled vulnerable shop from the terminal
