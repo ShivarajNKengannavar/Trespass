@@ -1,0 +1,39 @@
+# Trespass
+
+Finds places where one user can read or change another user's data, and proves it.
+
+Many checks trust the server's reply. Trespass looks at the effect: it sends the request as User B, then signs in as User A and checks whether A's data really changed. A server that answers "403 Forbidden" but makes the change anyway is caught. One that answers "200 OK" and does nothing is not reported.
+
+    npm run demo     # attack the bundled vulnerable shop
+    npm test
+
+## Use it on your own app
+
+1. Create two unrelated test accounts. Record each one in the browser's Network tab and save as HAR.
+2. Write `identities.json`. Tokens come from environment variables, and `private` lists values only User A should see:
+
+       {
+         "owner": { "headers": { "authorization": "Bearer ${ALICE_TOKEN}" }, "private": ["alice@example.test"] },
+         "other": { "headers": { "authorization": "Bearer ${BOB_TOKEN}" } }
+       }
+
+3. Run it:
+
+       node src/cli.js alice.har --other-har bob.har --identities identities.json \
+         --target http://localhost:3000 --allow-writes --test-out access.generated.test.mjs
+
+The generated test fails until the holes are closed. Reseed your test data before each run.
+
+## Safety
+
+Only test systems you own or are authorised to test, including permission for automated tools. Without `--allow-writes`, only GET requests are sent (a badly designed GET can still change data). With it, requests really change and delete data: edits are put back where possible, deletes and actions are not. Use throwaway accounts.
+
+HAR files contain live logins. Git ignores them here; do not share them.
+
+## Limits
+
+- Write checks need a JSON GET endpoint that shows the object.
+- No GraphQL awareness, single-use CSRF tokens, or token refresh yet.
+- Requests that create objects without an ID in the URL are not tested.
+- "Suspected" means a person should look: the access may be intended.
+- A clean result means none of these checks failed, not that the app is secure.

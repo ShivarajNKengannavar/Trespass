@@ -1,0 +1,5 @@
+node_modules/
+*.har
+identities.json
+*.generated.test.mjs
+.env
