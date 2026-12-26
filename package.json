@@ -5,6 +5,6 @@
   "description": "Finds broken access control and proves it by effect, not by status code",
   "type": "module",
   "bin": { "trespass": "src/cli.js" },
-  "scripts": { "demo": "node demo/run.js", "test": "node --test test/*.test.js" },
+  "scripts": { "start": "node scripts/serve.mjs", "demo": "node demo/run.js", "test": "node --test test/*.test.js" },
   "engines": { "node": ">=20" }
 }

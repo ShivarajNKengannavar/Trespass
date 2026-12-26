@@ -5,6 +5,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { aliceHar, bobHar, identities, startShop } from '../demo/shop.js';
+import { createShop, shopFetch } from '../demo/shop-core.js';
 import { changedFields, readHar, scan } from '../src/engine.js';
 import { regressionTest } from '../src/regression.js';
 
@@ -67,4 +68,15 @@ test('fields that change by themselves are ignored', () => assert.deepEqual(chan
 test('refuses a remote target without permission', async () => {
   const r = await exec(['src/cli.js', 'x.har', '--target', 'https://example.com', '--identities', 'x.json']);
   assert.equal(r.code, 2); assert.match(r.out, /authorised/);
+});
+
+test('the web demo, with no network, finds exactly what the real server run finds', async () => {
+  for (const fixed of [false, true]) {
+    const real = await withShop({ fixed }, (url) => run(url));
+    const outcomes = [];
+    const web = await run('http://shop.example.test', { fetch: shopFetch(createShop({ fixed })), onStep: (e) => { if (e.type === 'verdict') outcomes.push(e.outcome); } });
+    assert.deepEqual(names(web), names(real));
+    assert.equal(web.sent, real.sent);
+    assert.equal(outcomes.length, 16);
+  }
 });

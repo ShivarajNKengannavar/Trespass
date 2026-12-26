@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Trespass</title>
+<meta name="description" content="Finds places where one user can read or change another user's data, and proves it by checking what really changed.">
+<meta property="og:title" content="Trespass: find the doors you forgot to lock">
+<meta property="og:description" content="Watch one user try every door in another user's account. Some servers say 403 and do it anyway.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shivarajnkengannavar.github.io/Trespass/">
+<meta property="og:image" content="https://shivarajnkengannavar.github.io/Trespass/site/social.jpg">
+<meta property="og:image:alt" content="A wall of twelve doors belonging to one user. Another user found six ways in.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#bd2a1c">
+<link rel="icon" href="site/icon.svg">
+<link rel="preload" href="site/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+<script type="module" src="site/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#story">Skip the demo</a>
+<header class="top">
+  <a class="logo" href="./"><img src="site/icon.svg" alt="" width="30" height="30">Trespass</a>
+  <nav aria-label="Main"><a href="#story">How it works</a><a href="#use">Use it</a><a href="https://github.com/ShivarajNKengannavar/Trespass">GitHub</a></nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="pitch">
+    <h1 id="title">Find the doors you forgot to lock</h1>
+    <p class="lead">These doors belong to Alice’s account. Bob is a different customer, so his key should open nothing private. Trespass tries every one, then checks what really changed.</p>
+    <div class="controls">
+    <fieldset class="shop">
+      <legend>Which shop should Bob try?</legend>
+      <label><input type="radio" name="shop" id="shop-broken" value="broken" checked><span>Vulnerable</span></label>
+      <label><input type="radio" name="shop" id="shop-fixed" value="fixed"><span>Fixed</span></label>
+    </fieldset>
+    <button class="go" id="go" type="button">Send Bob in</button>
+    </div>
+    <p class="hint" id="hint">Or press any door to try just that one.</p>
+    <button class="sound" id="sound" type="button" aria-pressed="false">Turn sound on</button>
+  </div>
+
+  <div class="stage">
+    <div class="case" id="case">
+    <div class="room" id="room"><div class="wall" id="wall" role="group" aria-label="Alice’s doors"></div><div class="sheen" id="sheen"></div></div>
+    <div class="desk" id="desk">
+      <div><h2 id="l-sent">Bob sent</h2><p id="t-sent">Nothing yet</p></div>
+      <div><h2 id="l-said">Server said</h2><p id="t-said">Waiting</p></div>
+      <div><h2 id="l-found">Alice found</h2><p id="t-found">All 12 doors shut</p></div>
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+    </div>
+    </div>
+    <p class="sr" id="live" role="status"></p>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="story-head">
+    <h2 id="story-title"><span>The server said no.</span> <span>The order was cancelled anyway.</span></h2>
+    <p>This is the bug a scanner misses when it trusts the reply. Follow one request through it, then fix it by moving a single line.</p>
+  </div>
+  <div class="replay brass" id="replay">
+    <div class="screen">
+      <div class="bar">
+        <fieldset class="shop tabs"><legend class="sr">Version of the code</legend>
+          <label><input type="radio" name="ver" id="ver-bug" checked><span>With the bug</span></label>
+          <label><input type="radio" name="ver" id="ver-fix"><span>Fixed</span></label>
+        </fieldset>
+        <button class="copy" id="replay-go" type="button">Replay</button>
+      </div>
+      <div class="lines mono" id="lines" role="img"></div>
+      <p class="say" id="say" aria-live="polite"></p>
+    </div>
+    <div class="giant" id="giant" role="img">
+      <div class="door"><span class="in"><span class="slip"><span>Order 101</span><b>₹4,200</b><s id="g-was"></s><b id="g-now"></b></span></span>
+      <span class="face"><span class="num">101</span><span class="name">Order</span><span class="lock"></span><span class="stamp"><b id="g-code"></b><span id="g-word"></span></span></span></div>
+    </div>
+    <fieldset class="track" id="track"><legend class="sr">Moment in the request</legend></fieldset>
+  </div>
+  <div class="judges">
+    <div class="judge" id="j-reply"><p>Judged by the reply</p><p class="big"></p><p></p></div>
+    <div class="judge" id="j-order"><p>Judged by Alice’s order</p><p class="big"></p><p></p></div>
+  </div>
+  <div class="both">
+    <p><strong>It works the other way too.</strong> Another endpoint tells Bob “200 OK” but changes nothing. Trespass sees no effect, so it raises no false alarm.</p>
+    <p><strong>Every finding is labelled.</strong> Proven means the harm was observed. Suspected means it looks wrong and a person should decide.</p>
+  </div>
+</section>
+
+<section class="out" aria-labelledby="out-title">
+  <div class="out-head">
+    <h2 id="out-title">Six ways in, each with its evidence</h2>
+    <p>The engine just ran in this tab and filed these. Pick a tag to see what happened and the test that keeps that door shut.</p>
+  </div>
+  <div class="rail" id="tags" role="group" aria-label="Findings"></div>
+  <div class="file brass">
+    <article class="paper" id="paper" aria-live="polite">
+      <p class="rubber" id="p-level"></p>
+      <h3 id="p-title"></h3>
+      <dl><dt>Bob sent</dt><dd class="mono" id="p-sent"></dd><dt>Server said</dt><dd id="p-said"></dd><dt>The proof</dt><dd id="p-proof"></dd></dl>
+      <p class="next" id="p-next"></p>
+    </article>
+    <div class="screen">
+      <div class="bar">
+        <fieldset class="shop tabs"><legend class="sr">What to show</legend>
+          <label><input type="radio" name="pane" id="pane-test" checked><span>Its test</span></label>
+          <label><input type="radio" name="pane" id="pane-report"><span>Full report</span></label>
+        </fieldset>
+        <button type="button" class="copy" id="copy-pane" data-copy="code">Copy</button>
+      </div>
+      <pre id="code" tabindex="0" aria-label="Generated test"></pre>
+      <pre id="report" tabindex="0" aria-label="Full report"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="use" id="use" aria-labelledby="use-title">
+  <h2 id="use-title">Now try your own doors</h2>
+  <div class="plates">
+    <div class="plate"><div class="plate-top"><span class="num">1</span><h3 class="name">Get Trespass</h3></div>
+      <p>You need Node 20 or newer. There is nothing else to install.</p>
+      <pre id="c1" tabindex="0">git clone https://github.com/ShivarajNKengannavar/Trespass
+cd Trespass
+npm run demo</pre><button type="button" class="copy" data-copy="c1">Copy</button>
+      <div class="expect"><p>The demo should end with:</p><p class="mono" id="expect"></p></div></div>
+    <div class="plate"><div class="plate-top"><span class="num">2</span><h3 class="name">Record two test users</h3></div>
+      <p>Use your app as each user and save the browser’s Network tab as a HAR file. Then describe both in <code>identities.json</code>. Logins stay in environment variables.</p>
+      <pre id="c2" tabindex="0">{
+  "owner": {
+    "headers": { "authorization": "Bearer ${ALICE_TOKEN}" },
+    "private": ["alice@example.test"]
+  },
+  "other": {
+    "headers": { "authorization": "Bearer ${BOB_TOKEN}" }
+  }
+}</pre><button type="button" class="copy" data-copy="c2">Copy</button></div>
+  </div>
+  <div class="bench brass">
+    <form class="plate" id="build">
+      <div class="plate-top"><span class="num">3</span><h3 class="name">Send the second user in</h3></div>
+      <label class="field" for="b-target">Where is your test app?<input id="b-target" type="text" inputmode="url" value="http://localhost:3000" spellcheck="false" autocomplete="off" aria-describedby="b-note"></label>
+      <label class="check"><input type="checkbox" id="b-writes"><span><b>Test changes and deletes</b>It really makes them, so use throwaway data.</span></label>
+      <label class="check"><input type="checkbox" id="b-test" checked><span><b>Write a regression test</b>It fails until each proven hole is closed.</span></label>
+      <label class="check"><input type="checkbox" id="b-ok"><span><b>I have permission to test this target</b>Needed for anything not on your own machine.</span></label>
+    </form>
+    <div class="screen">
+      <div class="bar"><strong>Your command</strong><button type="button" class="copy" data-copy="c3">Copy</button></div>
+      <pre id="c3" tabindex="0">node src/cli.js alice.har \
+  --other-har bob.har \
+  --identities identities.json \
+  --target http://localhost:3000</pre>
+      <p class="note" id="b-note" role="status"></p>
+    </div>
+  </div>
+  <div class="signs">
+    <div class="sign"><h3>No trespassing without permission</h3><p>Only test systems you own or are authorised to test with automated tools. Trespass refuses any target outside your machine until you confirm that.</p></div>
+    <div class="limits"><h3>What it can’t do yet</h3><ul><li>It has only been tested on this demo shop, which was written for it.</li><li>It doesn’t understand GraphQL or renew expired logins.</li><li>A clean result doesn’t mean an app is secure.</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="end"><p class="end-title">Which of your doors would open?</p><div class="end-go"><a class="go" href="#use">Try it on your app</a><a href="https://github.com/ShivarajNKengannavar/Trespass">Read the code on GitHub</a></div></div>
+  <p class="end-note">This page sends nothing anywhere. The shop, Alice and Bob exist only in this tab.</p>
+</footer>
+</body>
+</html>
