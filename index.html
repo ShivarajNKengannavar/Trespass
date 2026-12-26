@@ -27,6 +27,16 @@
 </header>
 
 <main>
+<section class="walkthrough" aria-labelledby="wt-title">
+  <h2 id="wt-title">Watch a bug get found</h2>
+  <p class="wt-lead">Signed in as Alice, change one id in the address bar — <code>/basket/8</code> → <code>/basket/1</code> — and the server hands back another customer’s basket. That is broken access control. Trespass tries every id like it, and proves each leak.</p>
+  <figure class="wt-frame">
+    <img src="site/trespass-walkthrough.gif" width="900" height="600" decoding="async"
+      alt="Signed in as Alice, open the Network tab, change the basket id in the URL from 8 to 1, and the server returns another user’s basket. Trespass automates this.">
+  </figure>
+  <a class="wt-down" href="#title">Now try it yourself ↓</a>
+</section>
+
 <section class="hero" aria-labelledby="title">
   <div class="pitch">
     <h1 id="title">Find the doors you forgot to lock</h1>
