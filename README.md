@@ -1,10 +1,13 @@
 # Trespass
 
+![A wall of twelve doors belonging to one user. Another user found six ways in.](site/social.jpg)
+
 Finds places where one user can read or change another user's data, and proves it.
 
 Many checks trust the server's reply. Trespass looks at the effect: it sends the request as User B, then signs in as User A and checks whether A's data really changed. A server that answers "403 Forbidden" but makes the change anyway is caught. One that answers "200 OK" and does nothing is not reported.
 
-    npm run demo     # attack the bundled vulnerable shop
+    npm start        # the interactive demo, at http://localhost:4890
+    npm run demo     # attack the bundled vulnerable shop from the terminal
     npm test
 
 ## Use it on your own app
@@ -23,6 +26,16 @@ Many checks trust the server's reply. Trespass looks at the effect: it sends the
          --target http://localhost:3000 --allow-writes --test-out access.generated.test.mjs
 
 The generated test fails until the holes are closed. Reseed your test data before each run.
+
+## Bug bounty use
+
+A bug bounty program's published scope is your written authorisation. Put it in a scope file (see `examples/scope.example.json`) and Trespass will only run against a host the program lists:
+
+       node src/cli.js alice.har --other-har bob.har --identities identities.json \
+         --target https://api.example.com --scope scope.json \
+         --report submission.md
+
+`--scope` refuses any target not in the program's `in_scope` (and blocks anything in `out_of_scope`); `--report` writes a Markdown submission for each **proven** finding — curl steps, suggested severity and CVSS, impact and fix — with your tokens left as placeholders. **Suspected** findings are listed to confirm by hand, never auto-written as a report. Use test accounts you registered yourself; never touch a real user's data, even to prove a bug.
 
 ## Safety
 

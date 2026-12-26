@@ -1,0 +1,14 @@
+{
+  "program": "Example Bug Bounty Program",
+  "url": "https://hackerone.com/example",
+  "note": "Copy the program's OWN published scope into in_scope / out_of_scope. Only add an asset the program actually lists. This file is your written authorisation; if a host is not here, Trespass will not run against it.",
+  "in_scope": [
+    "*.example.com",
+    "api.example.com",
+    "www.example.com"
+  ],
+  "out_of_scope": [
+    "blog.example.com",
+    "status.example.com"
+  ]
+}
